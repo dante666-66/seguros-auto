@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Sprawdzenie ubezpieczenia | Profesjonalnie</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; font-family: Arial, sans-serif; }
+
+  /* Fondo general */
+  body {
+    background: url('fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #222;
+    scroll-behavior: smooth;
+  }
+
+  /* Logo sticky que se vuelve traslúcido al bajar */
+  .logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 150px;
+    z-index: 999; 
+    transition: all 0.5s ease;
+  }
+
+  .logo img {
+    width: 100%;
+    display: block;
+  }
+
+  .logo.behind {
+    opacity: 0.2;
+    z-index: 0;
+  }
+
+  /* Botones arriba */
+  .top-buttons {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 999;
+  }
+
+  .top-buttons button {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s;
+  }
+
+  .top-buttons button:hover {
+    background-color: #155ab6;
+  }
+
+  .top-buttons button i {
+    margin-right: 5px;
+  }
+
+  /* Hero header */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    padding: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+    color: #1a73e8;
+    margin-bottom: 20px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+    color: #fff;
+  }
+
+  /* Contenido principal */
+  .content {
+    max-width: 1200px;
+    margin: -100px auto 60px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    padding: 30px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #222;
+
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease, transform 0.8s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #1a73e8;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 6px 0;
+  }
+
+  .highlight {
+    font-weight: bold;
+    color: #1a73e8;
+  }
+
+  .btn-download {
+    display: inline-block;
+    background-color: #1a73e8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+  }
+
+  .btn-download:hover {
+    background-color: #155ab6;
+  }
+
+  /* Imagen final sin fondo traslúcido con fade-in y zoom */
+  .fade-logo {
+    text-align: center;
+    transform: scale(0.95);
+    transition: all 1s ease;
+    background: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .fade-logo.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Logo sticky -->
+<div class="logo">
+  <img src="logo.jpg" alt="Logo firmy">
+</div>
+
+<!-- Botones arriba -->
+<div class="top-buttons">
+  <button id="btn-registrar">Zarejestruj</button>
+  <button id="btn-buscar"><i>🔍</i> Szukaj</button>
+</div>
+
+<!-- Hero header -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Sprawdzenie ubezpieczenia sprawcy wypadku</h1>
+    <p><span class="highlight">Lokalizacja i data:</span> Warszawa, 2026</p>
+  </div>
+</div>
+
+<!-- Contenido principal flotando -->
+<div class="content">
+  <div class="section">
+    <h2>Zapytanie</h2>
+    <p>Wniosek o pokrycie ubezpieczenia</p>
+
+    <h2>Cel badania</h2>
+    <p>Identyfikacja polisy ubezpieczenia OC w portalu publicznym</p>
+
+    <h2>Treść badania</h2>
+    <p>Pojazd o numerze rejestracyjnym <span class="highlight">WH33785</span> i numerze VIN <span class="highlight">JMZBK143251196014</span> posiada ubezpieczenie OC na ruch krajowy na dzień <span class="highlight">27/05/2026</span>.</p>
+  </div>
+
+  <div class="section">
+    <h2>Treść odpowiedzi</h2>
+    <p>Pojazd o numerze rejestracyjnym <span class="highlight">WH33785</span> i numerze VIN <span class="highlight">JMZBK143251196014</span> posiada następujące ubezpieczenie OC na ruch krajowy:</p>
+    <p><span class="highlight">Polisa:</span> K11626707307</p>
+    <p><span class="highlight">Pojazd:</span> MAZDA 3</p>
+    <p><span class="highlight">Instytucja odpowiedzialna:</span> LINK4 SA</p>
+    <p><span class="highlight">Adres:</span> Progreso 15, 02-676, Warszawa</p>
+
+    <a href="poliza.pdf" class="btn-download" target="_blank">Pobierz identyfikację polisy w formacie PDF</a>
+  </div>
+
+  <div class="section">
+    <h2>Informacje od UFG</h2>
+    <p>Na podstawie danych dostarczonych przez firmy ubezpieczeniowe...</p>
+    <p>Z powodu możliwych opóźnień...</p>
+    <p>UFG nie jest upoważnione do modyfikowania danych dostarczonych przez firmy ubezpieczeniowe...</p>
+    <p>1) Artykuł 105, ustęp 2...<br>2) Artykuł 105, ustęp 4...</p>
+  </div>
+
+  <!-- Imagen final sin fondo traslúcido -->
+  <div class="section fade-logo">
+    <img src="logos.png" alt="Logos" style="max-width: 100%; height: auto;">
+  </div>
+</div>
+
+<script>
+  // Fade-in al hacer scroll
+  const sections = document.querySelectorAll('.section');
+  const logo = document.querySelector('.logo');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach(section => observer.observe(section));
+
+  // Hacer logo traslúcido al llegar a las secciones
+  window.addEventListener('scroll', () => {
+    const firstSection = document.querySelector('.content').offsetTop;
+    if(window.scrollY >= firstSection - 50){
+      logo.classList.add('behind');
+    } else {
+      logo.classList.remove('behind');
+    }
+  });
+</script>
+
+</body>
+</html>
+
